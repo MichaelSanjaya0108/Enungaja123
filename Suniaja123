@@ -1,0 +1,213 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Situs Statis — Template</title>
+  <meta name="description" content="Template website statis responsif, ringan, dan mudah dikustomisasi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark blue */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* purple */
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      color-scheme: dark;
+    }*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#e6eef8;background:linear-gradient(180deg,#071025 0%, #021026 100%);}
+a{color:inherit;text-decoration:none}
+
+/* page layout */
+.container{max-width:1100px;margin:40px auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:800;color:white}
+nav{display:flex;gap:12px;align-items:center}
+.btn{background:var(--glass);padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#4f46e5);color:white;border:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:36px}
+h1{font-size:clamp(26px,4vw,44px);margin:0 0 12px 0;line-height:1.02}
+p.lead{color:var(--muted);margin:0 0 20px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:var(--radius);padding:18px;border:1px solid rgba(255,255,255,0.03)}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.feature{padding:16px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.02)}
+.feature h3{margin:0 0 8px}
+.muted{color:var(--muted);font-size:14px}
+
+/* responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .features{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .features{grid-template-columns:1fr}
+  .container{margin:20px;padding:16px}
+  .logo{width:38px;height:38px}
+}
+
+/* small util */
+.stack{display:flex;gap:10px;align-items:center}
+input,input[type=text],textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.footer{margin-top:40px;color:var(--muted);font-size:14px;text-align:center}
+.grid-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.thumb{height:110px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+
+/* accessibility focus */
+:focus{outline:3px solid rgba(124,58,237,0.22);outline-offset:3px}
+
+/* light mode */
+.light{--bg:#f7f9fc;--card:#ffffff;--muted:#42555f;--accent:#7c3aed;color-scheme:light}
+.light body{background:linear-gradient(180deg,#f8fafc,#eef2ff)}
+
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>SS</div>
+        <div>
+          <div style="font-weight:700">Situs Statis</div>
+          <div class="muted" style="font-size:12px">Template cepat & ringan</div>
+        </div>
+      </div><nav>
+    <a class="muted" href="#features">Fitur</a>
+    <a class="muted" href="#galeri">Galeri</a>
+    <a class="muted" href="#kontak">Kontak</a>
+    <button class="btn" id="themeToggle" aria-pressed="false" title="Toggle tema">🌓</button>
+    <a class="btn btn-primary" href="#">Dapatkan</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Buat website statis yang cepat, rapi, dan mudah dikustom.</h1>
+      <p class="lead">Template ini berisi header, hero, fitur, galeri, dan form kontak. Cocok untuk portofolio, landing page, atau demo produk kecil.</p>
+
+      <div class="features" id="features">
+        <div class="feature card">
+          <h3>Responsif</h3>
+          <div class="muted">Tampilan rapi di desktop, tablet, dan ponsel.</div>
+        </div>
+        <div class="feature card">
+          <h3>Ringan</h3>
+          <div class="muted">Tanpa framework besar — cepat dimuat.</div>
+        </div>
+        <div class="feature card">
+          <h3>Mudah dikustom</h3>
+          <div class="muted">CSS variabel dan struktur jelas untuk edit cepat.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px" class="card">
+        <strong>Mulai cepat</strong>
+        <p class="muted" style="margin:6px 0 0">Salin file ini sebagai <code>index.html</code> dan buka di browser.</p>
+      </div>
+    </div>
+
+    <aside class="card">
+      <h3 style="margin-top:0">Demo Kontak</h3>
+      <form id="contact" onsubmit="return handleSubmit(event)">
+        <label class="muted">Nama</label>
+        <input type="text" id="name" placeholder="Nama kamu" required />
+        <label class="muted" style="margin-top:8px">Email</label>
+        <input type="text" id="email" placeholder="email@contoh.com" required />
+        <label class="muted" style="margin-top:8px">Pesan</label>
+        <textarea id="message" rows="4" placeholder="Tulis pesan..." required></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+          <button type="button" class="btn" onclick="fillDemo()">Isi demo</button>
+          <button class="btn btn-primary" type="submit">Kirim</button>
+        </div>
+      </form>
+    </aside>
+  </section>
+
+  <section style="margin-top:28px">
+    <h2 id="galeri">Galeri</h2>
+    <div class="grid-gallery">
+      <div class="thumb">Gambar 1</div>
+      <div class="thumb">Gambar 2</div>
+      <div class="thumb">Gambar 3</div>
+      <div class="thumb">Gambar 4</div>
+      <div class="thumb">Gambar 5</div>
+      <div class="thumb">Gambar 6</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  © <span id="year"></span> Situs Statis • Dibuat dengan ❤️
+</footer>
+
+  </div>  <script>
+    // basic script: theme toggle, form handling, tiny helpers
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+
+    function applyTheme(theme){
+      if(theme === 'light') document.body.classList.add('light');
+      else document.body.classList.remove('light');
+      themeBtn.setAttribute('aria-pressed', theme === 'light');
+    }
+
+    (function initTheme(){
+      const saved = localStorage.getItem('pref-theme') || 'dark';
+      applyTheme(saved);
+    })();
+
+    themeBtn.addEventListener('click', ()=>{
+      const isLight = document.body.classList.toggle('light');
+      const next = isLight ? 'light' : 'dark';
+      localStorage.setItem('pref-theme', next);
+      themeBtn.setAttribute('aria-pressed', isLight);
+    });
+
+    // Contact form demo (no backend) — validate and show toast
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg){
+        alert('Lengkapi semua kolom.');
+        return false;
+      }
+      // simple email check
+      if(!/^\S+@\S+\.\S+$/.test(email)){
+        alert('Masukkan email yang valid.');
+        return false;
+      }
+      alert('Terima kasih, pesanmu sudah "dikirim" (demo).');
+      e.target.reset();
+      return false;
+    }
+
+    function fillDemo(){
+      document.getElementById('name').value = 'Budi Santoso';
+      document.getElementById('email').value = 'budi@example.com';
+      document.getElementById('message').value = 'Halo! Ini pesan demo.';
+    }
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // small accessibility: focus-visible polyfill-ish
+    (function(){
+      function handleFirstTab(e) {
+        if (e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+      }
+      window.addEventListener('keydown', handleFirstTab, {once:true});
+    })();
+  </script></body>
+</html>
